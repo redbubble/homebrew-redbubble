@@ -5,24 +5,24 @@
 class Bubblejump < Formula
   desc "Quickly get shell access to EC2 instances in our VPC"
   homepage "https://github.com/redbubble/bubblejump"
-  version "0.10.0"
+  version "0.10.1"
 
   on_macos do
-    on_intel do
-      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.0/bubblejump_0.10.0_darwin_amd64.tar.gz"
-      sha256 "336e9449c469dc5ccf53c8744614b3a7d9b3aad2c74bc16f86eedc3cd5214456"
+    if Hardware::CPU.intel?
+      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.1/bubblejump_0.10.1_darwin_amd64.tar.gz"
+      sha256 "8a6944ca17a96544383a763b857c0ce54f1b408b225c34c7ba39a3b3bee508e1"
 
-      def install
+      define_method(:install) do
         bin.install "bubblejump"
         bash_completion.install "bash.completion" => "bubblejump"
         zsh_completion.install "zsh.completion" => "_bubblejump"
       end
     end
-    on_arm do
-      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.0/bubblejump_0.10.0_darwin_arm64.tar.gz"
-      sha256 "98ad8489e4c33b95aee20603bac14f5413bba8f380ba16e5bcb576c448b2affd"
+    if Hardware::CPU.arm?
+      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.1/bubblejump_0.10.1_darwin_arm64.tar.gz"
+      sha256 "c0b06cd912299a7fb15b9caac8a2fc6239360a41c358153f2617f60e7c0221d1"
 
-      def install
+      define_method(:install) do
         bin.install "bubblejump"
         bash_completion.install "bash.completion" => "bubblejump"
         zsh_completion.install "zsh.completion" => "_bubblejump"
@@ -31,28 +31,22 @@ class Bubblejump < Formula
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.0/bubblejump_0.10.0_linux_amd64.tar.gz"
-        sha256 "f7a08a3ccfb352413b6c58815debea7ce3ab2d6c50e1e8259e150d1de99539ff"
-
-        def install
-          bin.install "bubblejump"
-          bash_completion.install "bash.completion" => "bubblejump"
-          zsh_completion.install "zsh.completion" => "_bubblejump"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.1/bubblejump_0.10.1_linux_amd64.tar.gz"
+      sha256 "74bb3ba6058032ebf994f9ff247f207881a4d87ef763acc2744217d551db7a3a"
+      define_method(:install) do
+        bin.install "bubblejump"
+        bash_completion.install "bash.completion" => "bubblejump"
+        zsh_completion.install "zsh.completion" => "_bubblejump"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.0/bubblejump_0.10.0_linux_arm64.tar.gz"
-        sha256 "799fade2bd0a96b5e374155d2b6e6ead433dc1c7df9ed9141dad16dddee52c0e"
-
-        def install
-          bin.install "bubblejump"
-          bash_completion.install "bash.completion" => "bubblejump"
-          zsh_completion.install "zsh.completion" => "_bubblejump"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://redbubble-tool-blobs.s3-ap-southeast-2.amazonaws.com/bubblejump/v0.10.1/bubblejump_0.10.1_linux_arm64.tar.gz"
+      sha256 "e1da107b4f4420388ae16bfd5bb1c382dd61853c500772e0c3cdf87bb9b08776"
+      define_method(:install) do
+        bin.install "bubblejump"
+        bash_completion.install "bash.completion" => "bubblejump"
+        zsh_completion.install "zsh.completion" => "_bubblejump"
       end
     end
   end
